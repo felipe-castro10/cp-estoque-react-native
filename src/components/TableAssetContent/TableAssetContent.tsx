@@ -1,21 +1,18 @@
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import type { HomeStackParamList } from "../../navigation/HomeStack";
-import {
-  FlatList,
-  TextInput,
-  TouchableOpacity,
-  View,
-  Text,
-  Alert,
-} from "react-native";
+
+import { TextInput, TouchableOpacity, View, Text } from "react-native";
 
 import { Plus, Search } from "lucide-react-native";
+
 import { NewAssetModal } from "../NewAssetModal/NewAssetModal";
 import { AssetCard } from "../AssetCard/AssetCard";
+
 import type { IAsset } from "../../@types/asset";
+import type { HomeStackParamList } from "../../navigation/HomeStack";
+
 import { useState } from "react";
-import { api } from "../../services/api";
+import { useThemeContext } from "../../contexts/ThemeContext";
 
 interface ListAssets {
   data: IAsset[];
@@ -32,27 +29,48 @@ export function TableAssetContent({
   onAssetUpdated,
 }: ListAssets) {
   const [searchTerm, setSearchTerm] = useState("");
+
   const [isNewAssetModalOpen, setIsNewAssetModalOpen] = useState(false);
 
-  type NavigationProp = NativeStackNavigationProp<HomeStackParamList>;
+  const navigation =
+    useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
 
-  const navigation = useNavigation<NavigationProp>();
+  const { theme } = useThemeContext();
+
+  function handleSearch(value: string) {
+    setSearchTerm(value);
+    onSearch(value);
+  }
 
   return (
     <View>
-      <Text className="mb-4 text-2xl font-bold text-zinc-900">
+      <Text
+        className="mb-4 text-2xl font-bold"
+        style={{
+          color: theme.COLORS.TEXT_PRIMARY,
+        }}
+      >
         Gestão de Ativos
       </Text>
 
-      <View className="mb-4 flex-row items-center rounded-full border border-zinc-200 bg-white px-4">
-        <Search size={18} color="#71717a" />
+      <View
+        className="mb-4 flex-row items-center rounded-full border px-4"
+        style={{
+          backgroundColor: theme.COLORS.SURFACE,
+          borderColor: theme.COLORS.BORDER,
+        }}
+      >
+        <Search size={18} color={theme.COLORS.TEXT_SECONDARY} />
 
         <TextInput
           value={searchTerm}
-          onChangeText={setSearchTerm}
+          onChangeText={handleSearch}
           placeholder="Buscar por tag, nome..."
-          placeholderTextColor="#a1a1aa"
-          className="ml-2 flex-1 py-3 text-sm text-zinc-900"
+          placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+          className="ml-2 flex-1 py-3 text-sm"
+          style={{
+            color: theme.COLORS.TEXT_PRIMARY,
+          }}
         />
       </View>
 
@@ -63,9 +81,7 @@ export function TableAssetContent({
 
         <TouchableOpacity
           className="flex-1 flex-row items-center justify-center rounded-full bg-blue-500 py-3"
-          onPress={() => {
-            setIsNewAssetModalOpen(true);
-          }}
+          onPress={() => setIsNewAssetModalOpen(true)}
         >
           <Plus size={18} color="white" />
 
@@ -75,7 +91,13 @@ export function TableAssetContent({
 
       {data.length === 0 ? (
         <View className="items-center py-10">
-          <Text className="text-zinc-500">Nenhum ativo encontrado.</Text>
+          <Text
+            style={{
+              color: theme.COLORS.TEXT_SECONDARY,
+            }}
+          >
+            Nenhum ativo encontrado.
+          </Text>
         </View>
       ) : (
         data.map((asset) => (

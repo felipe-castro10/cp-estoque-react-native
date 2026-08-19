@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
-
+import React from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import {
@@ -21,16 +14,16 @@ interface ThemeContextType {
   toggleTheme: () => Promise<void>;
 }
 
-const ThemeContext = createContext<ThemeContextType>({} as ThemeContextType);
+const ThemeContext = React.createContext<ThemeContextType | null>(null);
 
 const THEME_STORAGE_KEY = "@CPEstoque:theme";
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [themeName, setThemeName] = useState<ThemeName>("light");
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [themeName, setThemeName] = React.useState<ThemeName>("light");
 
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = React.useState(true);
 
-  useEffect(() => {
+  React.useEffect(() => {
     async function loadTheme() {
       try {
         const savedTheme = await AsyncStorage.getItem(THEME_STORAGE_KEY);
@@ -80,5 +73,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 }
 
 export function useThemeContext() {
-  return useContext(ThemeContext);
+  const context = React.useContext(ThemeContext);
+
+  if (!context) {
+    throw new Error("useThemeContext deve ser usado dentro de ThemeProvider.");
+  }
+
+  return context;
 }

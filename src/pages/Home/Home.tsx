@@ -1,16 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshControl, ScrollView, View, Text, Alert } from "react-native";
+import { RefreshControl, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
 import { api } from "../../services/api";
 import type { IAsset } from "../../@types/asset";
+
 import { HeaderApp } from "../../components/HeaderApp/HeaderApp";
 import { CardGrid } from "../../components/CardGrid/CardGrid";
 import { TableAssetContent } from "../../components/TableAssetContent/TableAssetContent";
-import { useThemeContext } from "../../contexts/themeContext";
+
+import { useThemeContext } from "../../contexts/ThemeContext";
 
 export function Home() {
   const [assets, setAssets] = useState<IAsset[]>([]);
+
   const [refreshing, setRefreshing] = useState(false);
+
   const { theme } = useThemeContext();
 
   const fetchAssets = useCallback(async (searchQuery = "") => {
@@ -66,17 +71,19 @@ export function Home() {
         backgroundColor: theme.COLORS.BACKGROUND,
       }}
     >
-      {/* HEADER FIXO */}
       <View className="px-1.5 pt-2">
         <HeaderApp />
       </View>
 
-      {/* CONTEÚDO ROLÁVEL */}
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            tintColor={theme.COLORS.BLUE_200}
+          />
         }
         contentContainerStyle={{
           paddingHorizontal: 16,
@@ -92,6 +99,7 @@ export function Home() {
           onSuccess={fetchAssets}
           onDeleteAsset={async (id) => {
             await api.delete(`/asset/${id}`);
+
             setAssets((current) => current.filter((asset) => asset.id !== id));
           }}
         />

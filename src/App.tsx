@@ -15,7 +15,7 @@ import { SignIn } from "./pages/SignIn/SignIn";
 import { LoadingScreen } from "./components/LoadingScreen/LoadingScreen";
 
 import { useEffect, useState } from "react";
-import { ThemeProvider } from "./contexts/themeContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 const queryClient = new QueryClient();
 

@@ -1,5 +1,8 @@
-import { View, Image, ActivityIndicator, Text } from "react-native";
+import { ActivityIndicator, Image, Text, View } from "react-native";
+
 import { SvgUri } from "react-native-svg";
+
+import { useThemeContext } from "../../contexts/ThemeContext";
 
 const logoAsset = Image.resolveAssetSource(
   require("../../../assets/LOGO_CERRADO.svg"),
@@ -9,15 +12,29 @@ interface LoadingScreenProps {
   message?: string;
 }
 
-export function LoadingScreen({ message }: LoadingScreenProps) {
+export function LoadingScreen({
+  message = "Carregando...",
+}: LoadingScreenProps) {
+  const { theme } = useThemeContext();
+
   return (
-    <View className="flex-1 items-center justify-center bg-zinc-50">
+    <View
+      className="flex-1 items-center justify-center"
+      style={{
+        backgroundColor: theme.COLORS.BACKGROUND,
+      }}
+    >
       <SvgUri uri={logoAsset} width={220} height={70} />
 
       <View className="mt-8 items-center">
-        <ActivityIndicator size="large" color="#dc2626" />
+        <ActivityIndicator size="large" color={theme.COLORS.RED_200} />
 
-        <Text className="mt-4 text-sm font-medium text-zinc-500">
+        <Text
+          className="mt-4 text-sm font-medium"
+          style={{
+            color: theme.COLORS.TEXT_SECONDARY,
+          }}
+        >
           {message}
         </Text>
       </View>

@@ -2,19 +2,20 @@ import { useMemo, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  Image,
   Modal,
   Pressable,
   Text,
   TextInput,
   View,
-  Image,
 } from "react-native";
 
-import { Search, X, Check } from "lucide-react-native";
+import { Check, Search, X } from "lucide-react-native";
 
 import type { IEmployee } from "../../@types/employee";
 import { useEmployees } from "../../hooks/useEmployees";
 import { formatCPF } from "../../utils/formatCPF";
+import { useThemeContext } from "../../contexts/ThemeContext";
 
 interface CardEmployeesModalProps {
   visible: boolean;
@@ -30,9 +31,12 @@ export function CardEmployeesModal({
   const { data: employees = [], isLoading } = useEmployees();
 
   const [search, setSearch] = useState("");
+
   const [selectedEmployee, setSelectedEmployee] = useState<IEmployee | null>(
     null,
   );
+
+  const { theme } = useThemeContext();
 
   const filteredEmployees = useMemo(() => {
     const normalizedSearch = search.toLowerCase().trim();
@@ -73,54 +77,93 @@ export function CardEmployeesModal({
       onRequestClose={handleClose}
     >
       <View className="flex-1 justify-end bg-black/60">
-        <View className="max-h-[90%] rounded-t-[28px] bg-zinc-50">
-          {/* Header */}
-          <View className="border-b border-zinc-200 px-5 py-4">
+        <View
+          className="max-h-[90%] rounded-t-[28px]"
+          style={{
+            backgroundColor: theme.COLORS.BACKGROUND,
+          }}
+        >
+          <View
+            className="border-b px-5 py-4"
+            style={{
+              borderColor: theme.COLORS.BORDER,
+            }}
+          >
             <View className="flex-row items-center justify-between">
               <View className="flex-1">
-                <Text className="text-xl font-bold text-zinc-900">
+                <Text
+                  className="text-xl font-bold"
+                  style={{
+                    color: theme.COLORS.TEXT_PRIMARY,
+                  }}
+                >
                   Selecione um colaborador
                 </Text>
 
-                <Text className="mt-1 text-sm text-zinc-500">
+                <Text
+                  className="mt-1 text-sm"
+                  style={{
+                    color: theme.COLORS.TEXT_SECONDARY,
+                  }}
+                >
                   Escolha quem será responsável pelo ativo
                 </Text>
               </View>
 
               <Pressable
                 onPress={handleClose}
-                className="ml-3 h-10 w-10 items-center justify-center rounded-full bg-zinc-100"
+                className="ml-3 h-10 w-10 items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                }}
               >
-                <X size={21} color="#52525b" />
+                <X size={21} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
             </View>
 
-            {/* Busca */}
-            <View className="mt-4 flex-row items-center rounded-full border border-zinc-200 bg-white px-4">
-              <Search size={19} color="#71717a" />
+            <View
+              className="mt-4 flex-row items-center rounded-full border px-4"
+              style={{
+                backgroundColor: theme.COLORS.SURFACE,
+                borderColor: theme.COLORS.BORDER,
+              }}
+            >
+              <Search size={19} color={theme.COLORS.TEXT_SECONDARY} />
 
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder="Nome, BP ou CPF..."
-                placeholderTextColor="#a1a1aa"
-                className="ml-2 flex-1 py-3 text-sm text-zinc-900"
+                placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                className="ml-2 flex-1 py-3 text-sm"
+                style={{
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
               />
             </View>
           </View>
 
-          {/* Lista */}
           {isLoading ? (
             <View className="items-center justify-center py-16">
-              <ActivityIndicator size="large" color="#2563eb" />
+              <ActivityIndicator size="large" color={theme.COLORS.BLUE_200} />
 
-              <Text className="mt-3 text-sm text-zinc-500">
+              <Text
+                className="mt-3 text-sm"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Carregando colaboradores...
               </Text>
             </View>
           ) : filteredEmployees.length === 0 ? (
             <View className="items-center justify-center px-6 py-16">
-              <Text className="text-center text-zinc-500">
+              <Text
+                className="text-center"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Nenhum colaborador encontrado.
               </Text>
             </View>
@@ -131,7 +174,6 @@ export function CardEmployeesModal({
               keyboardShouldPersistTaps="handled"
               contentContainerStyle={{
                 padding: 20,
-                paddingBottom: 20,
               }}
               renderItem={({ item }) => {
                 const selected = selectedEmployee?.id === item.id;
@@ -139,14 +181,20 @@ export function CardEmployeesModal({
                 return (
                   <Pressable
                     onPress={() => setSelectedEmployee(item)}
-                    className={`mb-3 rounded-2xl border-2 bg-white p-4 ${
-                      selected ? "border-blue-500" : "border-zinc-200"
-                    }`}
+                    className="mb-3 rounded-2xl border-2 p-4"
+                    style={{
+                      backgroundColor: theme.COLORS.SURFACE,
+                      borderColor: selected
+                        ? theme.COLORS.BLUE_200
+                        : theme.COLORS.BORDER,
+                    }}
                   >
                     <View className="flex-row items-start">
                       {item.urlPhoto ? (
                         <Image
-                          source={{ uri: item.urlPhoto }}
+                          source={{
+                            uri: item.urlPhoto,
+                          }}
                           className="h-14 w-14 rounded-full"
                         />
                       ) : (
@@ -161,13 +209,21 @@ export function CardEmployeesModal({
                         <View className="flex-row items-start justify-between">
                           <Text
                             numberOfLines={1}
-                            className="flex-1 text-base font-bold text-zinc-900"
+                            className="flex-1 text-base font-bold"
+                            style={{
+                              color: theme.COLORS.TEXT_PRIMARY,
+                            }}
                           >
                             {item.name}
                           </Text>
 
                           {selected && (
-                            <View className="ml-2 h-6 w-6 items-center justify-center rounded-full bg-blue-500">
+                            <View
+                              className="ml-2 h-6 w-6 items-center justify-center rounded-full"
+                              style={{
+                                backgroundColor: theme.COLORS.BLUE_200,
+                              }}
+                            >
                               <Check size={15} color="#ffffff" />
                             </View>
                           )}
@@ -175,7 +231,10 @@ export function CardEmployeesModal({
 
                         <Text
                           numberOfLines={1}
-                          className="mt-1 text-sm text-zinc-500"
+                          className="mt-1 text-sm"
+                          style={{
+                            color: theme.COLORS.TEXT_SECONDARY,
+                          }}
                         >
                           {item.email || "Sem e-mail cadastrado"}
                         </Text>
@@ -194,7 +253,12 @@ export function CardEmployeesModal({
                           </View>
                         </View>
 
-                        <Text className="mt-2 text-xs text-zinc-400">
+                        <Text
+                          className="mt-2 text-xs"
+                          style={{
+                            color: theme.COLORS.TEXT_SECONDARY,
+                          }}
+                        >
                           {item.centro}
                         </Text>
                       </View>
@@ -205,16 +269,33 @@ export function CardEmployeesModal({
             />
           )}
 
-          {/* Rodapé */}
-          <View className="border-t border-zinc-200 bg-white px-5 py-4">
+          <View
+            className="border-t px-5 py-4"
+            style={{
+              backgroundColor: theme.COLORS.SURFACE,
+              borderColor: theme.COLORS.BORDER,
+            }}
+          >
             <Pressable
               onPress={handleConfirm}
               disabled={!selectedEmployee}
-              className={`items-center justify-center rounded-xl py-4 ${
-                selectedEmployee ? "bg-green-500" : "bg-zinc-300"
-              }`}
+              className="items-center justify-center rounded-xl py-4"
+              style={{
+                backgroundColor: selectedEmployee
+                  ? theme.COLORS.GREEN_200
+                  : theme.COLORS.BORDER,
+              }}
             >
-              <Text className="font-bold text-white">Atribuir colaborador</Text>
+              <Text
+                className="font-bold"
+                style={{
+                  color: selectedEmployee
+                    ? "#ffffff"
+                    : theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
+                Atribuir colaborador
+              </Text>
             </Pressable>
           </View>
         </View>

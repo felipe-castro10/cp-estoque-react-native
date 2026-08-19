@@ -9,11 +9,12 @@ import {
   View,
 } from "react-native";
 
-import { Search, X, Check, MapPin } from "lucide-react-native";
+import { Check, MapPin, Search, X } from "lucide-react-native";
 
 import type { ICenter } from "../../@types/center";
 import { useCenters } from "../../hooks/useCenters";
 import { formatCNPJ } from "../../utils/formatCNPJ";
+import { useThemeContext } from "../../contexts/ThemeContext";
 
 interface CardCentersModalProps {
   visible: boolean;
@@ -29,7 +30,10 @@ export function CardCentersModal({
   const { data: centers = [], isLoading } = useCenters();
 
   const [search, setSearch] = useState("");
+
   const [selectedCenter, setSelectedCenter] = useState<ICenter | null>(null);
+
+  const { theme } = useThemeContext();
 
   const filteredCenters = useMemo(() => {
     const normalizedSearch = search.toLowerCase().trim();
@@ -70,54 +74,93 @@ export function CardCentersModal({
       onRequestClose={handleClose}
     >
       <View className="flex-1 justify-end bg-black/60">
-        <View className="max-h-[90%] rounded-t-[28px] bg-zinc-50">
-          {/* Header */}
-          <View className="border-b border-zinc-200 px-5 py-4">
+        <View
+          className="max-h-[90%] rounded-t-[28px]"
+          style={{
+            backgroundColor: theme.COLORS.BACKGROUND,
+          }}
+        >
+          <View
+            className="border-b px-5 py-4"
+            style={{
+              borderColor: theme.COLORS.BORDER,
+            }}
+          >
             <View className="flex-row items-center justify-between">
               <View className="flex-1">
-                <Text className="text-xl font-bold text-zinc-900">
+                <Text
+                  className="text-xl font-bold"
+                  style={{
+                    color: theme.COLORS.TEXT_PRIMARY,
+                  }}
+                >
                   Selecione um centro
                 </Text>
 
-                <Text className="mt-1 text-sm text-zinc-500">
+                <Text
+                  className="mt-1 text-sm"
+                  style={{
+                    color: theme.COLORS.TEXT_SECONDARY,
+                  }}
+                >
                   Escolha onde o ativo ficará localizado
                 </Text>
               </View>
 
               <Pressable
                 onPress={handleClose}
-                className="ml-3 h-10 w-10 items-center justify-center rounded-full bg-zinc-100"
+                className="ml-3 h-10 w-10 items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                }}
               >
-                <X size={21} color="#52525b" />
+                <X size={21} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
             </View>
 
-            {/* Busca */}
-            <View className="mt-4 flex-row items-center rounded-full border border-zinc-200 bg-white px-4">
-              <Search size={19} color="#71717a" />
+            <View
+              className="mt-4 flex-row items-center rounded-full border px-4"
+              style={{
+                backgroundColor: theme.COLORS.SURFACE,
+                borderColor: theme.COLORS.BORDER,
+              }}
+            >
+              <Search size={19} color={theme.COLORS.TEXT_SECONDARY} />
 
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder="Buscar por nome, BP ou CNPJ..."
-                placeholderTextColor="#a1a1aa"
-                className="ml-2 flex-1 py-3 text-sm text-zinc-900"
+                placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                className="ml-2 flex-1 py-3 text-sm"
+                style={{
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
               />
             </View>
           </View>
 
-          {/* Lista */}
           {isLoading ? (
             <View className="items-center justify-center py-16">
-              <ActivityIndicator size="large" color="#2563eb" />
+              <ActivityIndicator size="large" color={theme.COLORS.BLUE_200} />
 
-              <Text className="mt-3 text-sm text-zinc-500">
+              <Text
+                className="mt-3 text-sm"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Carregando centros...
               </Text>
             </View>
           ) : filteredCenters.length === 0 ? (
             <View className="items-center justify-center px-6 py-16">
-              <Text className="text-center text-zinc-500">
+              <Text
+                className="text-center"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Nenhum centro encontrado.
               </Text>
             </View>
@@ -135,32 +178,49 @@ export function CardCentersModal({
                 return (
                   <Pressable
                     onPress={() => setSelectedCenter(item)}
-                    className={`mb-3 rounded-2xl border-2 bg-white p-4 ${
-                      selected ? "border-blue-500" : "border-zinc-200"
-                    }`}
+                    className="mb-3 rounded-2xl border-2 p-4"
+                    style={{
+                      backgroundColor: theme.COLORS.SURFACE,
+                      borderColor: selected
+                        ? theme.COLORS.BLUE_200
+                        : theme.COLORS.BORDER,
+                    }}
                   >
                     <View className="flex-row items-start">
                       <View className="h-14 w-14 items-center justify-center rounded-full bg-blue-50">
-                        <MapPin size={25} color="#2563eb" />
+                        <MapPin size={25} color={theme.COLORS.BLUE_200} />
                       </View>
 
                       <View className="ml-3 flex-1">
                         <View className="flex-row items-start justify-between">
                           <Text
                             numberOfLines={2}
-                            className="flex-1 text-base font-bold text-zinc-900"
+                            className="flex-1 text-base font-bold"
+                            style={{
+                              color: theme.COLORS.TEXT_PRIMARY,
+                            }}
                           >
                             {item.legalName}
                           </Text>
 
                           {selected && (
-                            <View className="ml-2 h-6 w-6 items-center justify-center rounded-full bg-blue-500">
+                            <View
+                              className="ml-2 h-6 w-6 items-center justify-center rounded-full"
+                              style={{
+                                backgroundColor: theme.COLORS.BLUE_200,
+                              }}
+                            >
                               <Check size={15} color="#ffffff" />
                             </View>
                           )}
                         </View>
 
-                        <Text className="mt-1 text-sm text-zinc-500">
+                        <Text
+                          className="mt-1 text-sm"
+                          style={{
+                            color: theme.COLORS.TEXT_SECONDARY,
+                          }}
+                        >
                           {item.city || "Cidade não cadastrada"}
                         </Text>
 
@@ -178,7 +238,12 @@ export function CardCentersModal({
                           </View>
                         </View>
 
-                        <Text className="mt-2 text-xs text-zinc-400">
+                        <Text
+                          className="mt-2 text-xs"
+                          style={{
+                            color: theme.COLORS.TEXT_SECONDARY,
+                          }}
+                        >
                           {item.address}
                         </Text>
                       </View>
@@ -189,16 +254,33 @@ export function CardCentersModal({
             />
           )}
 
-          {/* Rodapé */}
-          <View className="border-t border-zinc-200 bg-white px-5 py-4">
+          <View
+            className="border-t px-5 py-4"
+            style={{
+              backgroundColor: theme.COLORS.SURFACE,
+              borderColor: theme.COLORS.BORDER,
+            }}
+          >
             <Pressable
               onPress={handleConfirm}
               disabled={!selectedCenter}
-              className={`items-center justify-center rounded-xl py-4 ${
-                selectedCenter ? "bg-green-500" : "bg-zinc-300"
-              }`}
+              className="items-center justify-center rounded-xl py-4"
+              style={{
+                backgroundColor: selectedCenter
+                  ? theme.COLORS.GREEN_200
+                  : theme.COLORS.BORDER,
+              }}
             >
-              <Text className="font-bold text-white">Atribuir centro</Text>
+              <Text
+                className="font-bold"
+                style={{
+                  color: selectedCenter
+                    ? "#ffffff"
+                    : theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
+                Atribuir centro
+              </Text>
             </Pressable>
           </View>
         </View>

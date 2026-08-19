@@ -34,6 +34,8 @@ import { api } from "../../services/api";
 import { CardEmployeesModal } from "../CardEmployeesModal/CardEmployeesModal";
 import { CardCentersModal } from "../CardCentersModal/CardCentersModal";
 
+import { useThemeContext } from "../../contexts/ThemeContext";
+
 interface NewAssetModalProps {
   visible: boolean;
   onClose: () => void;
@@ -65,6 +67,8 @@ export function NewAssetModal({
   onClose,
   onAssetCreated,
 }: NewAssetModalProps) {
+  const { theme } = useThemeContext();
+
   // ============================================================
   // CAMPOS DO FORMULÁRIO
   // ============================================================
@@ -299,6 +303,7 @@ export function NewAssetModal({
     const formattedSpecs = specs.reduce(
       (acc, currentSpec) => {
         const key = currentSpec.key.trim();
+
         const value = currentSpec.value.trim();
 
         if (key && value) {
@@ -324,7 +329,9 @@ export function NewAssetModal({
         assignedTo: selectedEmployee?.id,
         specs: formattedSpecs,
         images,
+
         purchaseDate: purchaseDate.toISOString(),
+
         warrantyExpirationDate: warrantyExpirationDate
           ? warrantyExpirationDate.toISOString()
           : undefined,
@@ -361,29 +368,54 @@ export function NewAssetModal({
       animationType="slide"
       onRequestClose={onClose}
     >
+      {/* OVERLAY */}
       <View className="flex-1 justify-end bg-black/50">
-        <View className="max-h-[94%] rounded-t-[32px] bg-zinc-50">
+        {/* CONTAINER */}
+        <View
+          className="max-h-[94%] rounded-t-[32px]"
+          style={{
+            backgroundColor: theme.COLORS.BACKGROUND,
+          }}
+        >
           {/* ====================================================
               HEADER
           ==================================================== */}
 
-          <View className="border-b border-zinc-200 px-6 py-5">
+          <View
+            className="border-b px-6 py-5"
+            style={{
+              borderColor: theme.COLORS.BORDER,
+            }}
+          >
             <View className="flex-row items-center justify-between">
               <View className="flex-1">
-                <Text className="text-xl font-bold text-zinc-900">
+                <Text
+                  className="text-xl font-bold"
+                  style={{
+                    color: theme.COLORS.TEXT_PRIMARY,
+                  }}
+                >
                   Cadastrar novo ativo
                 </Text>
 
-                <Text className="mt-1 text-sm text-zinc-500">
+                <Text
+                  className="mt-1 text-sm"
+                  style={{
+                    color: theme.COLORS.TEXT_SECONDARY,
+                  }}
+                >
                   Preencha as informações abaixo
                 </Text>
               </View>
 
               <Pressable
                 onPress={onClose}
-                className="ml-3 h-10 w-10 items-center justify-center rounded-full bg-zinc-100"
+                className="ml-3 h-10 w-10 items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                }}
               >
-                <X size={21} color="#52525b" />
+                <X size={21} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
             </View>
           </View>
@@ -403,7 +435,12 @@ export function NewAssetModal({
           >
             {/* NOME */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Nome do ativo
               </Text>
 
@@ -411,14 +448,24 @@ export function NewAssetModal({
                 value={name}
                 onChangeText={setName}
                 placeholder="Ex: Notebook Lenovo LOQ"
-                placeholderTextColor="#a1a1aa"
-                className="rounded-xl border border-zinc-200 bg-white px-4 py-4 text-base text-zinc-900"
+                placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                className="rounded-xl border px-4 py-4 text-base"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
               />
             </View>
 
             {/* PATRIMÔNIO */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Tag de patrimônio *
               </Text>
 
@@ -426,14 +473,24 @@ export function NewAssetModal({
                 value={patrimonyTag}
                 onChangeText={setPatrimonyTag}
                 placeholder="Ex: TI-005"
-                placeholderTextColor="#a1a1aa"
-                className="rounded-xl border border-zinc-200 bg-white px-4 py-4 text-base text-zinc-900"
+                placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                className="rounded-xl border px-4 py-4 text-base"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
               />
             </View>
 
             {/* NÚMERO DE SÉRIE */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Número de série
               </Text>
 
@@ -441,14 +498,24 @@ export function NewAssetModal({
                 value={serialNumber}
                 onChangeText={setSerialNumber}
                 placeholder="Ex: PF3X9A"
-                placeholderTextColor="#a1a1aa"
-                className="rounded-xl border border-zinc-200 bg-white px-4 py-4 text-base text-zinc-900"
+                placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                className="rounded-xl border px-4 py-4 text-base"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
               />
             </View>
 
             {/* MARCA */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Marca
               </Text>
 
@@ -456,14 +523,24 @@ export function NewAssetModal({
                 value={brand}
                 onChangeText={setBrand}
                 placeholder="Ex: Lenovo"
-                placeholderTextColor="#a1a1aa"
-                className="rounded-xl border border-zinc-200 bg-white px-4 py-4 text-base text-zinc-900"
+                placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                className="rounded-xl border px-4 py-4 text-base"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
               />
             </View>
 
             {/* MODELO */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Modelo
               </Text>
 
@@ -471,32 +548,47 @@ export function NewAssetModal({
                 value={model}
                 onChangeText={setModel}
                 placeholder="Ex: LOQ i5"
-                placeholderTextColor="#a1a1aa"
-                className="rounded-xl border border-zinc-200 bg-white px-4 py-4 text-base text-zinc-900"
+                placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                className="rounded-xl border px-4 py-4 text-base"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
               />
             </View>
 
             {/* DATA DE COMPRA */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Data de compra *
               </Text>
 
               <Pressable
                 onPress={() => setShowPurchaseDatePicker(true)}
-                className="flex-row items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-4"
+                className="flex-row items-center justify-between rounded-xl border px-4 py-4"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                }}
               >
                 <Text
-                  className={
-                    purchaseDate
-                      ? "text-base text-zinc-900"
-                      : "text-base text-zinc-400"
-                  }
+                  className="text-base"
+                  style={{
+                    color: purchaseDate
+                      ? theme.COLORS.TEXT_PRIMARY
+                      : theme.COLORS.TEXT_SECONDARY,
+                  }}
                 >
                   {formatDate(purchaseDate)}
                 </Text>
 
-                <Calendar size={20} color="#71717a" />
+                <Calendar size={20} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
 
               {showPurchaseDatePicker && (
@@ -517,25 +609,35 @@ export function NewAssetModal({
 
             {/* GARANTIA */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Vencimento da garantia
               </Text>
 
               <Pressable
                 onPress={() => setShowWarrantyDatePicker(true)}
-                className="flex-row items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-4"
+                className="flex-row items-center justify-between rounded-xl border px-4 py-4"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                }}
               >
                 <Text
-                  className={
-                    warrantyExpirationDate
-                      ? "text-base text-zinc-900"
-                      : "text-base text-zinc-400"
-                  }
+                  className="text-base"
+                  style={{
+                    color: warrantyExpirationDate
+                      ? theme.COLORS.TEXT_PRIMARY
+                      : theme.COLORS.TEXT_SECONDARY,
+                  }}
                 >
                   {formatDate(warrantyExpirationDate)}
                 </Text>
 
-                <Calendar size={20} color="#71717a" />
+                <Calendar size={20} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
 
               {showWarrantyDatePicker && (
@@ -556,23 +658,43 @@ export function NewAssetModal({
 
             {/* STATUS */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Status inicial
               </Text>
 
               <Pressable
                 onPress={() => setShowStatusOptions((current) => !current)}
-                className="flex-row items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-4"
+                className="flex-row items-center justify-between rounded-xl border px-4 py-4"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                }}
               >
-                <Text className="text-base text-zinc-900">
+                <Text
+                  className="text-base"
+                  style={{
+                    color: theme.COLORS.TEXT_PRIMARY,
+                  }}
+                >
                   {getStatusLabel()}
                 </Text>
 
-                <ChevronDown size={20} color="#71717a" />
+                <ChevronDown size={20} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
 
               {showStatusOptions && (
-                <View className="mt-2 overflow-hidden rounded-xl border border-zinc-200 bg-white">
+                <View
+                  className="mt-2 overflow-hidden rounded-xl border"
+                  style={{
+                    backgroundColor: theme.COLORS.SURFACE,
+                    borderColor: theme.COLORS.BORDER,
+                  }}
+                >
                   {STATUS_OPTIONS.map((option) => {
                     const selected = option.value === status;
 
@@ -584,13 +706,23 @@ export function NewAssetModal({
 
                           setShowStatusOptions(false);
                         }}
-                        className="flex-row items-center justify-between border-b border-zinc-100 px-4 py-4"
+                        className="flex-row items-center justify-between border-b px-4 py-4"
+                        style={{
+                          borderColor: theme.COLORS.BORDER,
+                        }}
                       >
-                        <Text className="text-base text-zinc-800">
+                        <Text
+                          className="text-base"
+                          style={{
+                            color: theme.COLORS.TEXT_PRIMARY,
+                          }}
+                        >
                           {option.label}
                         </Text>
 
-                        {selected && <Check size={18} color="#2563eb" />}
+                        {selected && (
+                          <Check size={18} color={theme.COLORS.BLUE_200} />
+                        )}
                       </Pressable>
                     );
                   })}
@@ -600,62 +732,103 @@ export function NewAssetModal({
 
             {/* RESPONSÁVEL */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Responsável
               </Text>
 
               <Pressable
                 onPress={() => setIsEmployeeModalOpen(true)}
-                className="flex-row items-center rounded-xl border border-zinc-200 bg-white px-4 py-4"
+                className="flex-row items-center rounded-xl border px-4 py-4"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                }}
               >
-                <User size={20} color="#71717a" />
+                <User size={20} color={theme.COLORS.TEXT_SECONDARY} />
 
                 <Text
                   numberOfLines={1}
-                  className={`ml-3 flex-1 text-base ${
-                    selectedEmployee ? "text-zinc-900" : "text-zinc-400"
-                  }`}
+                  className="ml-3 flex-1 text-base"
+                  style={{
+                    color: selectedEmployee
+                      ? theme.COLORS.TEXT_PRIMARY
+                      : theme.COLORS.TEXT_SECONDARY,
+                  }}
                 >
                   {selectedEmployee?.name ?? "Clique para selecionar..."}
                 </Text>
 
-                <ChevronDown size={20} color="#71717a" />
+                <ChevronDown size={20} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
             </View>
 
             {/* CENTRO */}
             <View className="mb-4">
-              <Text className="mb-2 text-sm font-medium text-zinc-600">
+              <Text
+                className="mb-2 text-sm font-medium"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Centro
               </Text>
 
               <Pressable
                 onPress={() => setIsCenterModalOpen(true)}
-                className="flex-row items-center rounded-xl border border-zinc-200 bg-white px-4 py-4"
+                className="flex-row items-center rounded-xl border px-4 py-4"
+                style={{
+                  backgroundColor: theme.COLORS.SURFACE,
+                  borderColor: theme.COLORS.BORDER,
+                }}
               >
-                <MapPin size={20} color="#71717a" />
+                <MapPin size={20} color={theme.COLORS.TEXT_SECONDARY} />
 
                 <Text
                   numberOfLines={1}
-                  className={`ml-3 flex-1 text-base ${
-                    selectedCenter ? "text-zinc-900" : "text-zinc-400"
-                  }`}
+                  className="ml-3 flex-1 text-base"
+                  style={{
+                    color: selectedCenter
+                      ? theme.COLORS.TEXT_PRIMARY
+                      : theme.COLORS.TEXT_SECONDARY,
+                  }}
                 >
                   {selectedCenter?.center ?? "Clique para selecionar..."}
                 </Text>
 
-                <ChevronDown size={20} color="#71717a" />
+                <ChevronDown size={20} color={theme.COLORS.TEXT_SECONDARY} />
               </Pressable>
             </View>
 
             {/* ESPECIFICAÇÕES */}
-            <View className="mb-5 border-t border-dashed border-zinc-200 pt-5">
+            <View
+              className="mb-5 border-t border-dashed pt-5"
+              style={{
+                borderColor: theme.COLORS.BORDER,
+              }}
+            >
               <View className="mb-4">
-                <Text className="text-base font-bold text-zinc-900">
+                <Text
+                  className="text-base font-bold"
+                  style={{
+                    color: theme.COLORS.TEXT_PRIMARY,
+                  }}
+                >
                   Especificações técnicas
                 </Text>
 
-                <Text className="mt-1 text-xs text-zinc-400">Opcional</Text>
+                <Text
+                  className="mt-1 text-xs"
+                  style={{
+                    color: theme.COLORS.TEXT_SECONDARY,
+                  }}
+                >
+                  Opcional
+                </Text>
               </View>
 
               {specs.map((spec, index) => (
@@ -667,8 +840,13 @@ export function NewAssetModal({
                         handleSpecChange(index, "key", value)
                       }
                       placeholder="Propriedade"
-                      placeholderTextColor="#a1a1aa"
-                      className="mr-2 flex-1 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900"
+                      placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                      className="mr-2 flex-1 rounded-xl border px-4 py-3 text-sm"
+                      style={{
+                        backgroundColor: theme.COLORS.SURFACE,
+                        borderColor: theme.COLORS.BORDER,
+                        color: theme.COLORS.TEXT_PRIMARY,
+                      }}
                     />
 
                     <TextInput
@@ -677,8 +855,13 @@ export function NewAssetModal({
                         handleSpecChange(index, "value", value)
                       }
                       placeholder="Valor"
-                      placeholderTextColor="#a1a1aa"
-                      className="mr-2 flex-1 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900"
+                      placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+                      className="mr-2 flex-1 rounded-xl border px-4 py-3 text-sm"
+                      style={{
+                        backgroundColor: theme.COLORS.SURFACE,
+                        borderColor: theme.COLORS.BORDER,
+                        color: theme.COLORS.TEXT_PRIMARY,
+                      }}
                     />
 
                     <Pressable
@@ -687,16 +870,18 @@ export function NewAssetModal({
                           ? handleAddSpec()
                           : handleRemoveSpec(index)
                       }
-                      className={`h-11 w-11 items-center justify-center rounded-xl ${
-                        specs.length === 1 && index === 0
-                          ? "bg-green-50"
-                          : "bg-red-50"
-                      }`}
+                      className="h-11 w-11 items-center justify-center rounded-xl"
+                      style={{
+                        backgroundColor:
+                          specs.length === 1 && index === 0
+                            ? "rgba(46, 204, 113, 0.1)"
+                            : "rgba(231, 76, 60, 0.1)",
+                      }}
                     >
                       {specs.length === 1 && index === 0 ? (
-                        <Plus size={20} color="#16a34a" />
+                        <Plus size={20} color={theme.COLORS.GREEN_200} />
                       ) : (
-                        <Trash2 size={18} color="#dc2626" />
+                        <Trash2 size={18} color={theme.COLORS.RED_200} />
                       )}
                     </Pressable>
                   </View>
@@ -708,9 +893,14 @@ export function NewAssetModal({
                   onPress={handleAddSpec}
                   className="flex-row items-center self-start"
                 >
-                  <Plus size={16} color="#2563eb" />
+                  <Plus size={16} color={theme.COLORS.BLUE_200} />
 
-                  <Text className="ml-2 font-semibold text-blue-600">
+                  <Text
+                    className="ml-2 font-semibold"
+                    style={{
+                      color: theme.COLORS.BLUE_200,
+                    }}
+                  >
                     Adicionar outra propriedade
                   </Text>
                 </Pressable>
@@ -718,17 +908,30 @@ export function NewAssetModal({
             </View>
 
             {/* FOTOS */}
-            <View className="mb-5 border-t border-dashed border-zinc-200 pt-5">
-              <Text className="text-base font-bold text-zinc-900">
+            <View
+              className="mb-5 border-t border-dashed pt-5"
+              style={{
+                borderColor: theme.COLORS.BORDER,
+              }}
+            >
+              <Text
+                className="text-base font-bold"
+                style={{
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
+              >
                 Fotos do ativo
               </Text>
 
               <Pressable
                 disabled={isUploading}
                 onPress={handleImageUpload}
-                className={`mt-4 flex-row items-center justify-center rounded-xl py-4 ${
-                  isUploading ? "bg-green-300" : "bg-green-500"
-                }`}
+                className="mt-4 flex-row items-center justify-center rounded-xl py-4"
+                style={{
+                  backgroundColor: isUploading
+                    ? "rgba(46, 204, 113, 0.5)"
+                    : theme.COLORS.GREEN_200,
+                }}
               >
                 <ImagePlus size={20} color="#ffffff" />
 
@@ -750,7 +953,10 @@ export function NewAssetModal({
 
                       <Pressable
                         onPress={() => handleRemoveImage(uri)}
-                        className="absolute -right-2 -top-2 h-6 w-6 items-center justify-center rounded-full bg-red-500"
+                        className="absolute -right-2 -top-2 h-6 w-6 items-center justify-center rounded-full"
+                        style={{
+                          backgroundColor: theme.COLORS.RED_200,
+                        }}
                       >
                         <X size={14} color="#ffffff" />
                       </Pressable>
@@ -765,22 +971,41 @@ export function NewAssetModal({
               FOOTER
           ==================================================== */}
 
-          <View className="border-t border-zinc-200 bg-white px-6 py-4">
+          <View
+            className="border-t px-6 py-4"
+            style={{
+              backgroundColor: theme.COLORS.SURFACE,
+              borderColor: theme.COLORS.BORDER,
+            }}
+          >
             <View className="flex-row gap-3">
               <Pressable
                 onPress={onClose}
                 disabled={isSubmitting}
-                className="flex-1 items-center justify-center rounded-xl border border-zinc-300 py-4"
+                className="flex-1 items-center justify-center rounded-xl border py-4"
+                style={{
+                  borderColor: theme.COLORS.BORDER,
+                }}
               >
-                <Text className="font-bold text-zinc-700">Cancelar</Text>
+                <Text
+                  className="font-bold"
+                  style={{
+                    color: theme.COLORS.TEXT_PRIMARY,
+                  }}
+                >
+                  Cancelar
+                </Text>
               </Pressable>
 
               <Pressable
                 onPress={handleCreateNewAsset}
                 disabled={isSubmitting}
-                className={`flex-1 items-center justify-center rounded-xl py-4 ${
-                  isSubmitting ? "bg-blue-300" : "bg-blue-600"
-                }`}
+                className="flex-1 items-center justify-center rounded-xl py-4"
+                style={{
+                  backgroundColor: isSubmitting
+                    ? "rgba(52, 152, 219, 0.5)"
+                    : theme.COLORS.BLUE_200,
+                }}
               >
                 {isSubmitting ? (
                   <ActivityIndicator size="small" color="#ffffff" />
@@ -793,6 +1018,10 @@ export function NewAssetModal({
         </View>
       </View>
 
+      {/* ========================================================
+          MODAL DE FUNCIONÁRIO
+      ======================================================== */}
+
       <CardEmployeesModal
         visible={isEmployeeModalOpen}
         onClose={() => setIsEmployeeModalOpen(false)}
@@ -800,6 +1029,10 @@ export function NewAssetModal({
           setSelectedEmployee(employee);
         }}
       />
+
+      {/* ========================================================
+          MODAL DE CENTRO
+      ======================================================== */}
 
       <CardCentersModal
         visible={isCenterModalOpen}

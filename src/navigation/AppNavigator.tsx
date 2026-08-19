@@ -1,3 +1,4 @@
+import { useThemeContext } from "../contexts/ThemeContext";
 import {
   createDrawerNavigator,
   DrawerContentScrollView,
@@ -18,10 +19,14 @@ import { TouchableOpacity, View, Text } from "react-native";
 import { Home } from "../pages/Home/Home";
 import { HomeStack } from "./HomeStack";
 import { Users } from "../pages/Users/Users";
+import { Config } from "../pages/Config/Config";
+import { Inventory } from "../pages/Inventory/Inventory";
+import { InventoryStack } from "./InventoryStack";
 
 const Drawer = createDrawerNavigator();
 
 export function AppNavigator() {
+  const { theme } = useThemeContext();
   return (
     <NavigationContainer>
       <Drawer.Navigator
@@ -29,9 +34,17 @@ export function AppNavigator() {
         screenOptions={{
           headerShown: false,
           drawerType: "front",
+
           drawerStyle: {
             width: 280,
+            backgroundColor: theme.COLORS.SURFACE,
           },
+
+          drawerActiveTintColor: theme.COLORS.BLUE_200,
+
+          drawerInactiveTintColor: theme.COLORS.TEXT_SECONDARY,
+
+          drawerActiveBackgroundColor: theme.COLORS.HOVER,
         }}
         drawerContent={(props) => (
           <DrawerContentScrollView
@@ -41,11 +54,28 @@ export function AppNavigator() {
             }}
           >
             <View className="px-6 py-8">
-              <Text className="text-2xl font-extrabold text-zinc-900">
-                CP <Text className="text-zinc-500">Estoque</Text>
+              <Text
+                className="text-2xl font-extrabold"
+                style={{
+                  color: theme.COLORS.TEXT_PRIMARY,
+                }}
+              >
+                CP{" "}
+                <Text
+                  style={{
+                    color: theme.COLORS.TEXT_SECONDARY,
+                  }}
+                >
+                  Estoque
+                </Text>
               </Text>
 
-              <Text className="mt-2 text-sm text-zinc-500">
+              <Text
+                className="mt-2 text-sm"
+                style={{
+                  color: theme.COLORS.TEXT_SECONDARY,
+                }}
+              >
                 Gestão de ativos
               </Text>
             </View>
@@ -82,7 +112,7 @@ export function AppNavigator() {
 
         <Drawer.Screen
           name="Inventário"
-          component={Home}
+          component={InventoryStack}
           options={{
             title: "Inventário",
             drawerIcon: ({ color, size }) => (
@@ -104,7 +134,7 @@ export function AppNavigator() {
 
         <Drawer.Screen
           name="Configurações"
-          component={Home}
+          component={Config}
           options={{
             title: "Configurações",
             drawerIcon: ({ color, size }) => (

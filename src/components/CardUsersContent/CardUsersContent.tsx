@@ -12,10 +12,9 @@ import {
 import { Edit2, Plus, Search, Trash2, User } from "lucide-react-native";
 
 import type { IUsers } from "../../@types/users";
-
 import { api } from "../../services/api";
 import { formatDate } from "../../utils/formatData";
-import { useThemeContext } from "../../contexts/themeContext";
+import { useThemeContext } from "../../contexts/ThemeContext";
 
 interface CardUsersContentProps {
   data: IUsers[];
@@ -33,28 +32,14 @@ export function CardUsersContent({
   onDeleteUser,
 }: CardUsersContentProps) {
   const [search, setSearch] = useState("");
-  const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
 
-  /*
-   * ==========================================================
-   * EDIÇÃO
-   * ==========================================================
-   *
-   * Por enquanto deixamos preparado.
-   * Quando você me passar o EditUserModal.tsx,
-   * conectamos aqui da mesma forma que fizemos
-   * com NewAssetModal.
-   */
+  const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
 
   const [userToEdit, setUserToEdit] = useState<IUsers | null>(null);
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  /*
-   * ==========================================================
-   * FILTRO
-   * ==========================================================
-   */
+  const { theme } = useThemeContext();
 
   const filteredUsers = useMemo(() => {
     const normalizedSearch = search.toLowerCase().trim();
@@ -77,12 +62,6 @@ export function CardUsersContent({
       );
     });
   }, [data, search]);
-
-  /*
-   * ==========================================================
-   * EXCLUIR
-   * ==========================================================
-   */
 
   function handleDeleteUser(id: string) {
     Alert.alert(
@@ -125,25 +104,12 @@ export function CardUsersContent({
     }
   }
 
-  /*
-   * ==========================================================
-   * EDITAR
-   * ==========================================================
-   */
-
   function handleOpenEdit(user: IUsers) {
     setUserToEdit(user);
     setIsEditModalOpen(true);
   }
 
-  /*
-   * ==========================================================
-   * CARD DO USUÁRIO
-   * ==========================================================
-   */
-
   function renderUserCard(user: IUsers, index: number) {
-    const { theme } = useThemeContext();
     const avatarBackground =
       AVATAR_BACKGROUNDS[index % AVATAR_BACKGROUNDS.length];
 
@@ -154,12 +120,13 @@ export function CardUsersContent({
     return (
       <View
         key={user.id}
-        style={{ backgroundColor: theme.COLORS.BACKGROUND }}
-        className="mb-4 rounded-2xl border border-zinc-200 p-4 shadow-sm"
+        className="mb-4 rounded-2xl border p-4 shadow-sm"
+        style={{
+          backgroundColor: theme.COLORS.SURFACE,
+          borderColor: theme.COLORS.BORDER,
+        }}
       >
-        {/* HEADER DO CARD */}
         <View className="flex-row items-start justify-between">
-          {/* AVATAR */}
           {user.urlPhoto ? (
             <Image
               source={{
@@ -171,28 +138,37 @@ export function CardUsersContent({
             <View
               className={`h-14 w-14 items-center justify-center rounded-full ${avatarBackground}`}
             >
-              <User size={25} color="#52525b" />
+              <User size={25} color={theme.COLORS.TEXT_SECONDARY} />
             </View>
           )}
 
-          {/* STATUS */}
           <View className="rounded-full bg-green-50 px-3 py-1.5">
             <Text className="text-xs font-bold text-green-600">Ativado</Text>
           </View>
         </View>
 
-        {/* INFORMAÇÕES */}
         <View className="mt-4">
-          <Text numberOfLines={1} className="text-lg font-bold text-zinc-900">
+          <Text
+            numberOfLines={1}
+            className="text-lg font-bold"
+            style={{
+              color: theme.COLORS.TEXT_PRIMARY,
+            }}
+          >
             {user.name}
           </Text>
 
-          <Text numberOfLines={1} className="mt-1 text-sm text-zinc-500">
+          <Text
+            numberOfLines={1}
+            className="mt-1 text-sm"
+            style={{
+              color: theme.COLORS.TEXT_SECONDARY,
+            }}
+          >
             {user.email}
           </Text>
         </View>
 
-        {/* TIPO + DATA */}
         <View className="mt-4 flex-row items-center justify-between">
           <View
             className={`rounded-md border px-3 py-1 ${
@@ -210,31 +186,41 @@ export function CardUsersContent({
             </Text>
           </View>
 
-          <Text className="text-xs text-zinc-400">
+          <Text
+            className="text-xs"
+            style={{
+              color: theme.COLORS.TEXT_SECONDARY,
+            }}
+          >
             {formatDate(user.createdAt as any)}
           </Text>
         </View>
 
-        {/* AÇÕES */}
-        <View className="mt-4 flex-row justify-end border-t border-zinc-100 pt-3">
+        <View
+          className="mt-4 flex-row justify-end border-t pt-3"
+          style={{
+            borderColor: theme.COLORS.BORDER,
+          }}
+        >
           <Pressable
             onPress={() => handleOpenEdit(user)}
-            className="mr-2 h-10 w-10 items-center justify-center rounded-full bg-zinc-100"
+            className="mr-2 h-10 w-10 items-center justify-center rounded-full"
+            style={{
+              backgroundColor: theme.COLORS.BACKGROUND,
+            }}
           >
-            <Edit2 size={18} color="#71717a" />
+            <Edit2 size={18} color={theme.COLORS.TEXT_SECONDARY} />
           </Pressable>
 
           <Pressable
             disabled={isDeleting}
             onPress={() => handleDeleteUser(user.id)}
-            className={`h-10 w-10 items-center justify-center rounded-full ${
-              isDeleting ? "bg-red-100" : "bg-red-50"
-            }`}
+            className="h-10 w-10 items-center justify-center rounded-full bg-red-50"
           >
             {isDeleting ? (
-              <ActivityIndicator size="small" color="#ef4444" />
+              <ActivityIndicator size="small" color={theme.COLORS.RED_200} />
             ) : (
-              <Trash2 size={18} color="#ef4444" />
+              <Trash2 size={18} color={theme.COLORS.RED_200} />
             )}
           </Pressable>
         </View>
@@ -242,42 +228,49 @@ export function CardUsersContent({
     );
   }
 
-  /*
-   * ==========================================================
-   * RENDER
-   * ==========================================================
-   */
-
   return (
     <View>
-      {/* ========================================================
-          TOOLBAR
-      ======================================================== */}
-
       <View className="mb-5">
-        <Text className="text-2xl font-bold text-zinc-900">
+        <Text
+          className="text-2xl font-bold"
+          style={{
+            color: theme.COLORS.TEXT_PRIMARY,
+          }}
+        >
           Gestão de usuários
         </Text>
 
-        <Text className="mt-1 text-sm text-zinc-500">
+        <Text
+          className="mt-1 text-sm"
+          style={{
+            color: theme.COLORS.TEXT_SECONDARY,
+          }}
+        >
           Gerencie os usuários do sistema
         </Text>
       </View>
 
-      {/* BUSCA */}
-      <View className="mb-4 flex-row items-center rounded-full border border-zinc-200 bg-white px-4">
-        <Search size={18} color="#71717a" />
+      <View
+        className="mb-4 flex-row items-center rounded-full border px-4"
+        style={{
+          backgroundColor: theme.COLORS.SURFACE,
+          borderColor: theme.COLORS.BORDER,
+        }}
+      >
+        <Search size={18} color={theme.COLORS.TEXT_SECONDARY} />
 
         <TextInput
           value={search}
           onChangeText={setSearch}
           placeholder="Buscar por nome, e-mail ou tipo..."
-          placeholderTextColor="#a1a1aa"
-          className="ml-2 flex-1 py-3 text-sm text-zinc-900"
+          placeholderTextColor={theme.COLORS.TEXT_SECONDARY}
+          className="ml-2 flex-1 py-3 text-sm"
+          style={{
+            color: theme.COLORS.TEXT_PRIMARY,
+          }}
         />
       </View>
 
-      {/* NOVO USUÁRIO */}
       <Pressable
         onPress={onAddUser}
         className="mb-5 flex-row items-center justify-center rounded-full bg-blue-500 py-3"
@@ -287,36 +280,30 @@ export function CardUsersContent({
         <Text className="ml-2 font-bold text-white">Novo Usuário</Text>
       </Pressable>
 
-      {/* ========================================================
-          LISTA
-      ======================================================== */}
-
       {filteredUsers.length === 0 ? (
-        <View className="items-center rounded-2xl bg-white px-6 py-12">
-          <User size={38} color="#a1a1aa" />
+        <View
+          className="items-center rounded-2xl px-6 py-12"
+          style={{
+            backgroundColor: theme.COLORS.SURFACE,
+          }}
+        >
+          <User size={38} color={theme.COLORS.TEXT_SECONDARY} />
 
-          <Text className="mt-3 text-center text-sm text-zinc-500">
+          <Text
+            className="mt-3 text-center text-sm"
+            style={{
+              color: theme.COLORS.TEXT_SECONDARY,
+            }}
+          >
             Nenhum usuário encontrado.
           </Text>
         </View>
       ) : (
-        filteredUsers.map((user, index) => renderUserCard(user, index))
+        filteredUsers.map(renderUserCard)
       )}
 
-      {/* ========================================================
-          EDIT USER MODAL
-      ======================================================== */}
-
       {/*
-        Quando você migrar o EditUserModal para React Native,
-        coloque aqui:
-
-        <EditUserModal
-          visible={isEditModalOpen}
-          onClose={() => setIsEditModalOpen(false)}
-          user={userToEdit}
-          onSuccess={onSuccess}
-        />
+        EditUserModal entrará aqui.
       */}
     </View>
   );
